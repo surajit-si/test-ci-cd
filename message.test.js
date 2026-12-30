@@ -12,4 +12,3 @@ test("rejects whitespace", () => {
 test("allows Bengali text", () => {
   assert.equal(canSend("হ্যালো"), true);
 });
-
