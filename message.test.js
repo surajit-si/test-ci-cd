@@ -2,7 +2,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 
 function canSend(text) {
-  return text.length > 0;
+  return text.trim().length > 0;
 }
 
 test("rejects whitespace", () => {
