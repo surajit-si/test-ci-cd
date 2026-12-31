@@ -1,7 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 
-function canSend(text) {
+function canSend(text: string): boolean {
   return text.trim().length > 0;
 }
 
