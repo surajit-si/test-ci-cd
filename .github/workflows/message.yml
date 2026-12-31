@@ -19,4 +19,4 @@ jobs:
         with:
           node-version: "24"
       - name: Check message rules
-        run: node --test message.test.js
+        run: node --test message.test.ts
