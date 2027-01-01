@@ -1,5 +1,6 @@
 name: show name
 on:
+  push:
   workflow_dispatch:
     inputs:
       say_name:
@@ -23,3 +24,11 @@ jobs:
       - name: say Full Name
         if: inputs.say_name == 'L Name'
         run: echo "Si"
+      - name: branch
+        run: echo ${{github.ref_name}}
+      - name: SHA
+        run: echo ${{github.sha}}
+      - name: Actor
+        run: echo ${{github.actor}}
+      - name: Event
+        run: echo ${{github.event_name}}
