@@ -1,0 +1,12 @@
+name: tash 3
+on:
+  push:
+    branches: [master]
+jobs:
+  task2:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+      - name: Run tests
+        run: npm test
