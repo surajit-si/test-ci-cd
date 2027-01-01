@@ -1,0 +1,26 @@
+# My GitHub Actions Learning Log
+
+## Task 1: Your First Workflow (Manual Trigger)
+- What I built:
+- What broke / confused me:
+- Key takeaway:
+
+## Task 2: Automatic Trigger on Push
+- What I built:
+- What broke / confused me:
+- Key takeaway:
+
+## Task 3: Checking Out Code & Running Tests
+- What I built:
+- What broke / confused me:
+- Key takeaway:
+
+## Task 4: Node.js Setup Action
+- What I built:
+- What broke / confused me:
+- Key takeaway:
+
+## Task 5: Multi-Step Build & Test Pipeline
+- What I built:
+- What broke / confused me:
+- Key takeaway:
