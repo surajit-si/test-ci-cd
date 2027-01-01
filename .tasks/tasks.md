@@ -23,9 +23,9 @@ For a web developer (Node.js, Express, MongoDB, Next.js, TypeScript, Docker).
       Done when: you can start it with the "Run workflow" button.
 - [x] **3. Inputs:** add a `choice` input (`staging`, `production`) and print the value.
       Done when: the log shows your choice.
-- [ ] **4. Context:** print the branch, commit SHA, actor and event name.
+- [x] **4. Context:** print the branch, commit SHA, actor and event name.
       Done when: all four are correct.
-- [ ] **5. Checkout:** list the files before and after `actions/checkout`.
+- [x] **5. Checkout:** list the files before and after `actions/checkout`.
       Done when: you can explain the difference.
 - [ ] **6. First real test** (`test.yml`): write a small validator and test it with `node --test`.
       Done when: you get one red run, then a green one.

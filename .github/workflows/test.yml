@@ -1,0 +1,16 @@
+name: test
+on:
+  push:
+jobs:
+  validator:
+    runs-on: ubuntu-latest
+    name: validator
+    steps:
+      - name: checkout
+        uses: actions/checkout@v4
+
+      - name: setup node
+        uses: actions/setup-node@v4
+        
+      - name: test
+        run: node --test
