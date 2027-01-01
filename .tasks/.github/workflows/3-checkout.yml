@@ -1,4 +1,4 @@
-name: tash 3
+name: task 3
 on:
   push:
     branches: [master]
