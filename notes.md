@@ -1,8 +1,8 @@
 # My GitHub Actions Learning Log
 
 ## Task 1: Your First Workflow (Manual Trigger)
-- What I built:
-- What broke / confused me:
+- What I built: I build a github actions
+- What broke / confused me: There nothing confused me and I broke intentionally the runs-on.
 - Key takeaway:
 
 ## Task 2: Automatic Trigger on Push
