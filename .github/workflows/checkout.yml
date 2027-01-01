@@ -1,0 +1,17 @@
+name: checkout
+on:
+  push:
+jobs:
+  checkout:
+    runs-on: ubuntu-latest
+    steps:
+      - name: before
+        run: |
+          pwd
+          ls -la
+      - name: checkout
+        uses: actions/checkout@v4
+
+      - name: after
+        run: |
+          ls -la
