@@ -1,8 +1,10 @@
-name: src changes
+name: shadule
 on:
   push:
     paths:
       - "src/**"
+  schedule:
+    - cron: "55 16 1 1 *"
 jobs:
   validator:
     runs-on: ubuntu-latest
