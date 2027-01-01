@@ -1,7 +1,7 @@
 name: manual
 on:
   push:
-    branches: [master]
+    branches: [gini]
 jobs:
   task2:
     runs-on: ubuntu-latest
