@@ -6,9 +6,9 @@ app.use("/", (req, res) => {
   res.send({ message: "Server is Healthy." });
 });
 
-// app.use("/health", (req, res) => {
-//   res.send({ message: "100%" });
-// });
+app.use("/health", (req, res) => {
+  res.send({ message: "100%" });
+});
 
 const port = process.env.port || 5678;
 
