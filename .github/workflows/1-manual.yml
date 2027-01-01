@@ -3,6 +3,6 @@ on:
   workflow_dispatch:
 jobs:
   task1:
-    runs-on: ubuntu-latest
+    runs-on: aha
     steps:
       - run: echo "task 1 runs successfully"
