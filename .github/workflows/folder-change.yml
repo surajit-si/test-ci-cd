@@ -5,6 +5,7 @@ on:
       - "src/**"
   schedule:
     - cron: "55 16 1 1 *"
+      timezone: "Asia/Kolkata"
 jobs:
   validator:
     runs-on: ubuntu-latest
