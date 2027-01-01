@@ -16,7 +16,7 @@ For a web developer (Node.js, Express, MongoDB, Next.js, TypeScript, Docker).
 
 ## Level 1 · Basics
 
-- [ ] **1. Hello workflow** (`hello.yml`): on `push`, print your name.
+- [x] **1. Hello workflow** (`hello.yml`): on `push`, print your name.
   Done when: the log shows it.
 - [ ] **2. Manual run:** add `workflow_dispatch`.
   Done when: you can start it with the "Run workflow" button.
