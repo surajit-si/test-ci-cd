@@ -1,10 +1,25 @@
 name: show name
 on:
-  push:
-  workflow_dispatch: 
+  workflow_dispatch:
+    inputs:
+      say_name:
+        description: tell what to say
+        type: choice
+        options:
+          - Full Name
+          - F Name
+          - L Name
+        default: Full Name
 jobs:
   test:
     runs-on: ubuntu-latest
     steps:
-      - name: say name
-        run: echo "Its Surajit Si"
+      - name: say Full Name
+        if: inputs.say_name == 'Full Name'
+        run: echo "Surajit Si"
+      - name: say F Name
+        if: inputs.say_name == 'F Name'
+        run: echo "Surajit"
+      - name: say Full Name
+        if: inputs.say_name == 'L Name'
+        run: echo "Si"
