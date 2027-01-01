@@ -1,57 +1,94 @@
-# Batch 1: Level 1 - Introduction to GitHub Actions
+# GitHub Actions: 30 Tasks
 
-## Task 1: Your First Workflow (Manual Trigger)
-- **Goal & Workflow File:** Create [.github/workflows/1-manual.yml](.github/workflows/1-manual.yml). Automate a simple workflow that triggers manually (`workflow_dispatch`) and prints a welcome message to the console.
-- **Minimal Code/Config Hints:** Use `on: [workflow_dispatch]`, a `jobs:` block, `runs-on: ubuntu-latest`, and a `steps:` list containing a `run: echo "..."` command.
-- **Success Check:** Push to GitHub, go to the **Actions** tab, select your workflow, click **Run workflow**, and verify that the logs show your printed message.
-- **"Break It on Purpose" Drill:** Intentionally misindent the `runs-on` line under your job, push, and observe how GitHub Actions rejects or fails the YAML file parser. Fix it afterward.
-- **Reflection Note Block:** Fill in your `notes.md` under Task 1.
+For a web developer (Node.js, Express, MongoDB, Next.js, TypeScript, Docker).
 
----
+**How to work**
+- Write each workflow yourself first, then check the YAML Key Reference or the docs.
+- A task is done only when you see the **Done when** result in the Actions tab.
+- The examples use `master`. Change it if your default branch is `main`.
 
-## Task 2: Automatic Trigger on Push
-- **Goal & Workflow File:** Create [.github/workflows/2-push.yml](.github/workflows/2-push.yml). Configure it to run automatically whenever code is pushed to the `master` branch.
-- **Minimal Code/Config Hints:** Replace `workflow_dispatch` with `push: { branches: [ "master" ] }`.
-- **Success Check:** Commit a small change and push to `master`. Check the **Actions** tab to confirm the workflow triggered automatically without manual intervention.
-- **"Break It on Purpose" Drill:** Change the branch filter to a non-existent branch name like `staging`, push, and observe why the workflow doesn't trigger on your `master` push. Revert it back.
-- **Reflection Note Block:** Fill in your `notes.md` under Task 2.
+## Do this first
 
----
+1. Create a new **public** repository called `actions-lab`.
+2. Clone it, then run `npm init -y`.
+3. Create the folder `.github/workflows/`.
+4. Keep one workflow file per topic. Names are suggested in each task.
 
-## Task 3: Checking Out Code & Running Tests (Without Node Setup)
-- **Goal & Workflow File:** Create [.github/workflows/3-checkout.yml](.github/workflows/3-checkout.yml). Trigger on push to `master`, add the official checkout action (`actions/checkout@v4`), and try running `npm test`.
-- **Minimal Code/Config Hints:** 
-  ```yaml
-  steps:
-    - name: Checkout repository
-      uses: actions/checkout@v4
-    - name: Run tests
-      run: npm test
-  ```
-- **Success Check:** Watch the workflow run. Notice what happens with Node.js versions and `npm test` on a bare runner environment.
-- **"Break It on Purpose" Drill:** Remove the `actions/checkout@v4` step entirely, push, and examine the test log output to see why the runner can't find your `package.json` or test files.
-- **Reflection Note Block:** Fill in your `notes.md` under Task 3.
+## Level 1 · Basics
 
----
+- [ ] **1. Hello workflow** (`hello.yml`): on `push`, print your name.
+  Done when: the log shows it.
+- [ ] **2. Manual run:** add `workflow_dispatch`.
+  Done when: you can start it with the "Run workflow" button.
+- [ ] **3. Inputs:** add a `choice` input (`staging`, `production`) and print the value.
+  Done when: the log shows your choice.
+- [ ] **4. Context:** print the branch, commit SHA, actor and event name.
+  Done when: all four are correct.
+- [ ] **5. Checkout:** list the files before and after `actions/checkout`.
+  Done when: you can explain the difference.
+- [ ] **6. First real test** (`test.yml`): write a small validator and test it with `node --test`.
+  Done when: you get one red run, then a green one.
 
-## Task 4: Introducing Node.js Environment Setup
-- **Goal & Workflow File:** Create [.github/workflows/4-setup-node.yml](.github/workflows/4-setup-node.yml). Update your workflow to install Node.js using `actions/setup-node@v4` before running installs and tests.
-- **Minimal Code/Config Hints:**
-  ```yaml
-  - name: Set up Node.js
-    uses: actions/setup-node@v4
-    with:
-      node-version: '20'
-  ```
-- **Success Check:** Verify that the workflow successfully installs Node, runs `npm install`, and executes `npm test` cleanly with passing results in the logs.
-- **"Break It on Purpose" Drill:** Specify an invalid Node version string (e.g., `node-version: 'abc'`), push, and check the error message provided by `setup-node`. Fix it to `'20'`.
-- **Reflection Note Block:** Fill in your `notes.md` under Task 4.
+## Level 2 · Triggers and job flow
 
----
+- [ ] **7. Pull request check:** run the tests on PRs to `master`.
+  Done when: the check appears on the PR.
+- [ ] **8. Path filter:** run only when `src/**` changes.
+  Done when: a README-only commit starts no run of this workflow.
+- [ ] **9. Schedule:** run daily at 9 AM `Asia/Kolkata`.
+  Done when: one scheduled run appears (it may be late).
+- [ ] **10. Two jobs:** create `lint` and `test` in parallel.
+  Done when: the run graph shows them side by side.
+- [ ] **11. `needs`:** add `build` after both. Break the lint on purpose.
+  Done when: `build` is skipped.
+- [ ] **12. Conditions:** add a job that runs only on push to `master`, and a step that runs only on failure.
+  Done when: both behave correctly on a PR and on `master`.
+- [ ] **13. Job outputs:** read the version from `package.json` in one job and print it in another.
+  Done when: the second job shows the version.
 
-## Task 5: Multi-Step Build & Test Pipeline
-- **Goal & Workflow File:** Create [.github/workflows/5-pipeline.yml](.github/workflows/5-pipeline.yml). Build a complete pipeline that checks out code, sets up Node.js, installs dependencies, builds the TypeScript project (`npm run build`), and runs tests (`npm test`).
-- **Minimal Code/Config Hints:** Chain multiple `run` steps sequentially: `npm install`, `npm run build`, and `npm test`.
-- **Success Check:** Verify all steps execute successfully in order, producing green checkmarks across the entire job in the GitHub Actions UI.
-- **"Break It on Purpose" Drill:** Introduce a deliberate TypeScript type error in `src/index.ts` (e.g., assigning a string to a typed number variable), push, and see the `npm run build` step fail the build. Fix the error.
-- **Reflection Note Block:** Fill in your `notes.md` under Task 5.
+## Level 3 · CI for your stack
+
+- [ ] **14. Express API CI** (`api.yml`): add a `/health` route and one test, then run `npm ci` and `npm test`.
+  Done when: a PR runs them.
+- [ ] **15. TypeScript:** add a `typecheck` step. Push a type error.
+  Done when: CI catches it, then passes after the fix.
+- [ ] **16. MongoDB service:** write an integration test that saves and reads one document.
+  Done when: it passes without any Atlas URI.
+- [ ] **17. Next.js CI** (`web.yml`): lint and build an app in a `web/` folder.
+  Done when: the build passes using `working-directory`.
+- [ ] **18. Build variables:** pass `NEXT_PUBLIC_API_URL` from an Actions variable.
+  Done when: the built app shows the value.
+- [ ] **19. Browser test:** add one Playwright test for the homepage.
+  Done when: it passes in CI.
+
+## Level 4 · Speed and reuse
+
+- [ ] **20. Cache:** enable npm caching and run twice.
+  Done when: the second log shows a cache hit.
+- [ ] **21. Matrix:** test on Node 24 and 26.
+  Done when: two jobs run.
+- [ ] **22. Artifacts:** upload the Playwright report only on failure.
+  Done when: you can download and open it.
+- [ ] **23. Concurrency:** cancel older runs of the same branch.
+  Done when: two quick pushes leave the first run cancelled.
+- [ ] **24. Reusable workflow:** move the Node test job into `reusable.yml` and call it from two workflows.
+  Done when: both callers pass.
+- [ ] **25. Composite action:** combine setup-node and `npm ci` in `.github/actions/setup/action.yml`.
+  Done when: a job uses it after checkout.
+
+## Level 5 · Docker, security, release
+
+- [ ] **26. Docker smoke test:** build your API image, run it and call `/health`.
+  Done when: a wrong port fails and the right port passes.
+- [ ] **27. Push to GHCR:** publish the image from `master` only, with `packages: write` on that job.
+  Done when: the package appears on GitHub.
+- [ ] **28. Environments:** create `production` with yourself as required reviewer. Use a dummy secret.
+  Done when: the job waits for your approval.
+- [ ] **29. Branch ruleset:** require a PR and a passing check on `master`.
+  Done when: a failing PR cannot be merged normally.
+- [ ] **30. Final project:** on your own app, build this flow: PR → lint, typecheck, test, build → merge → image → approval → deploy (or a simulated deploy).
+  Done when: one change goes through the whole flow.
+
+## After each level
+
+Answer in your own words: What triggered it? Which jobs ran, and why? Where would you look if it failed?

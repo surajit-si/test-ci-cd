@@ -1,0 +1,9 @@
+name: show name
+on:
+  push:
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - name: say name
+        run: echo "Its Surajit Si"

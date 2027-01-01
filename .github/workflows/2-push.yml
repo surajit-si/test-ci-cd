@@ -1,9 +1,0 @@
-name: tash 2
-on:
-  push:
-    branches: [gini]
-jobs:
-  task2:
-    runs-on: ubuntu-latest
-    steps:
-      - run: echo "task 2 runs successfully"
